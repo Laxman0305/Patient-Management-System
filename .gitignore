@@ -1,0 +1,26 @@
+# Compiled / Build outputs
+target/
+dist/
+*.class
+*.jar
+*.war
+
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+
+# IDE & Editor files
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
