@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const API = 'http://localhost:8080/patients';
+const RAW_API = (import.meta.env.VITE_API_URL?.trim() || 'http://localhost:8080').replace(/\/+$/, '');
+const API_BASE = /^https?:\/\//i.test(RAW_API) ? RAW_API : `https://${RAW_API}`;
+const API = API_BASE.endsWith('/patients') ? API_BASE : `${API_BASE}/patients`;
 const OPTIONS = {
   gender: ['Male', 'Female', 'Other'],
   ward: ['General', 'ICU', 'Emergency', 'Maternity', 'Pediatric'],
@@ -41,7 +43,7 @@ export default function App() {
       if (!res.ok) throw new Error();
       setPatients((await res.json()).data);
     } catch (err) {
-      if (err.name !== 'AbortError') setMessage('Could not load patients. Check that the backend is running on port 8080.');
+      if (err.name !== 'AbortError') setMessage(`Could not load patients. Check that the backend is reachable at ${API_BASE}.`);
     }
   }, [filters]);
 
